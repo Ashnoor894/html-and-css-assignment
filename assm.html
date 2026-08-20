@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Application</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .quiz-container {
+            width: 500px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .question {
+            margin-bottom: 25px;
+        }
+
+        .question h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        /* Hide radio buttons */
+        input[type="radio"] {
+            display: none;
+        }
+
+        label {
+            display: block;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        label:hover {
+            background: #f0f0f0;
+        }
+
+        /* Correct answer */
+        #q1-correct:checked ~ .options label[for="q1-correct"],
+        #q2-correct:checked ~ .options label[for="q2-correct"],
+        #q3-correct:checked ~ .options label[for="q3-correct"] {
+            background: #c8f7c5;
+            border-color: green;
+            color: green;
+            font-weight: bold;
+        }
+
+        /* Wrong answers */
+        #q1-wrong1:checked ~ .options label[for="q1-wrong1"],
+        #q1-wrong2:checked ~ .options label[for="q1-wrong2"],
+        #q1-wrong3:checked ~ .options label[for="q1-wrong3"],
+        #q2-wrong1:checked ~ .options label[for="q2-wrong1"],
+        #q2-wrong2:checked ~ .options label[for="q2-wrong2"],
+        #q2-wrong3:checked ~ .options label[for="q2-wrong3"],
+        #q3-wrong1:checked ~ .options label[for="q3-wrong1"],
+        #q3-wrong2:checked ~ .options label[for="q3-wrong2"],
+        #q3-wrong3:checked ~ .options label[for="q3-wrong3"] {
+            background: #ffc7c7;
+            border-color: red;
+            color: red;
+        }
+
+        /* Messages */
+        .correct-message,
+        .incorrect-message {
+            display: none;
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .correct-message {
+            color: green;
+        }
+
+        .incorrect-message {
+            color: red;
+        }
+
+        #q1-correct:checked ~ .correct-message,
+        #q2-correct:checked ~ .correct-message,
+        #q3-correct:checked ~ .correct-message {
+            display: block;
+        }
+
+        #q1-wrong1:checked ~ .incorrect-message,
+        #q1-wrong2:checked ~ .incorrect-message,
+        #q1-wrong3:checked ~ .incorrect-message,
+        #q2-wrong1:checked ~ .incorrect-message,
+        #q2-wrong2:checked ~ .incorrect-message,
+        #q2-wrong3:checked ~ .incorrect-message,
+        #q3-wrong1:checked ~ .incorrect-message,
+        #q3-wrong2:checked ~ .incorrect-message,
+        #q3-wrong3:checked ~ .incorrect-message {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+
+    <h1>Quiz Application</h1>
+
+    <!-- Question 1 -->
+    <div class="question">
+
+        <h2>1. Which language is used to structure a webpage?</h2>
+
+        <input type="radio" name="q1" id="q1-correct">
+        <input type="radio" name="q1" id="q1-wrong1">
+        <input type="radio" name="q1" id="q1-wrong2">
+        <input type="radio" name="q1" id="q1-wrong3">
+
+        <div class="options">
+
+            <label for="q1-correct">A. HTML</label>
+
+            <label for="q1-wrong1">B. CSS</label>
+
+            <label for="q1-wrong2">C. Java</label>
+
+            <label for="q1-wrong3">D. Python</label>
+
+        </div>
+
+        <p class="correct-message">
+            ✓ Correct Answer!
+        </p>
+
+        <p class="incorrect-message">
+            ✗ Incorrect Answer!
+        </p>
+
+    </div>
+
+
+    <!-- Question 2 -->
+    <div class="question">
+
+        <h2>2. Which language is used to style a webpage?</h2>
+
+        <input type="radio" name="q2" id="q2-correct">
+        <input type="radio" name="q2" id="q2-wrong1">
+        <input type="radio" name="q2" id="q2-wrong2">
+        <input type="radio" name="q2" id="q2-wrong3">
+
+        <div class="options">
+
+            <label for="q2-wrong1">A. HTML</label>
+
+            <label for="q2-correct">B. CSS</label>
+
+            <label for="q2-wrong2">C. Java</label>
+
+            <label for="q2-wrong3">D. Python</label>
+
+        </div>
+
+        <p class="correct-message">
+            ✓ Correct Answer!
+        </p>
+
+        <p class="incorrect-message">
+            ✗ Incorrect Answer!
+        </p>
+
+    </div>
+
+
+    <!-- Question 3 -->
+    <div class="question">
+
+        <h2>3. What does CSS stand for?</h2>
+
+        <input type="radio" name="q3" id="q3-correct">
+        <input type="radio" name="q3" id="q3-wrong1">
+        <input type="radio" name="q3" id="q3-wrong2">
+        <input type="radio" name="q3" id="q3-wrong3">
+
+        <div class="options">
+
+            <label for="q3-correct">
+                A. Cascading Style Sheets
+            </label>
+
+            <label for="q3-wrong1">
+                B. Computer Style Sheets
+            </label>
+
+            <label for="q3-wrong2">
+                C. Creative Style System
+            </label>
+
+            <label for="q3-wrong3">
+                D. Colorful Style Sheets
+            </label>
+
+        </div>
+
+        <p class="correct-message">
+            ✓ Correct Answer!
+        </p>
+
+        <p class="incorrect-message">
+            ✗ Incorrect Answer!
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>
